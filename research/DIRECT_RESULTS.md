@@ -107,7 +107,7 @@ The median improvement against target-only was 9.4%, below the 10% advancement t
 
 ## Reproduction
 
-The experiment uses the same pinned base and runtime as [the original README](README.md), the public `banks.json` produced there, and its v0.2 adapter. Download APPS `train.jsonl` at `4e6e3a80cd104a48bf29c51eae491bbb4d9b33fc`. Run `python -m loopedminicpm.direct_data --raw /apps.jsonl` with the pinned LiveCodeBench tester mounted and the same offline Docker limits as [the LoopCD judge](LOOPCD_RESULTS.md#reproduce). Capture stdout as `apps-screened.json`.
+The experiment uses the same pinned base and runtime as [the original README](../README.md), the public `banks.json` produced there, and its v0.2 adapter. Download APPS `train.jsonl` at `4e6e3a80cd104a48bf29c51eae491bbb4d9b33fc`. Run `python -m loopedminicpm.direct_data --raw /apps.jsonl` with the pinned LiveCodeBench tester mounted and the same offline Docker limits as [the LoopCD judge](LOOPCD_RESULTS.md#reproduce). Capture stdout as `apps-screened.json`.
 
 ```sh
 python -m loopedminicpm.direct --target "$BASE" --adapter "$LOOP" \
@@ -124,7 +124,7 @@ Score a trace directory with `python -m loopedminicpm.direct_eval score --cohort
 
 ### Draft v2 capture and continuation
 
-Start with the verified request stage from the [Draft Dataset v2 recipe](../draft_dataset_v2/README.md). The stage is a request bank. The target must produce its own responses before it provides supervised draft examples. This pilot captures eligible single-turn public math, general text, and algorithm prompts with their five tapped hidden states and top 64 logits. It does not convert existing assistant text into targets.
+This experimental continuation takes a separate verified Draft Dataset v2 request bank. Its manifest and split files are not in this repository. The [capture code](../loopedminicpm/draft_v2_capture.py) checks the input format and split hashes. It records the target's own responses to eligible single-turn public math, general text, and algorithm prompts, with five tapped hidden states and the top 64 logits.
 
 The EOS-only scans stopped after one completion and 26 truncated training requests at 160 generated tokens, and 11 completions and 28 truncated requests at 384. Neither scan provided training data. The prefix pilot uses the same stage, seed, endpoint, and splits and stores actual greedy IDs through 128 tokens, with no synthetic EOS. It records capped prefixes separately from completed events. It is an experiment using Draft Dataset v2 requests, rather than a completed Draft Dataset v2 selection.
 

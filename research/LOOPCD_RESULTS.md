@@ -41,7 +41,7 @@ The predeclared trigger was an improvement over T=2 without a loss at the equal 
 
 ## Reproduce
 
-From this directory, install the pinned runtime in [requirements.txt](requirements.txt) and use the v0.2 target SFT output from [README.md](README.md). Set `BASE` to the pinned OpenBMB 4-bit MLX directory, `ADAPTER` to that SFT output, and `BANKS` to the original public-data training bank. The regenerated bank must match the checksum in `target-results.json`. Use absolute paths for Docker's bind mounts. This uses freshly downloaded benchmark assets, not a copy of its data in the release.
+From the repository root, install the pinned runtime in [requirements.txt](../requirements.txt) and use the v0.2 target SFT output from [README.md](../README.md). Set `BASE` to the pinned OpenBMB 4-bit MLX directory, `ADAPTER` to that SFT output, and `BANKS` to the original public-data training bank. The regenerated bank must match the checksum in `target-results.json`. Use absolute paths for Docker's bind mounts. This uses freshly downloaded benchmark assets, not a copy of its data in the release.
 
 ```sh
 WORK="$PWD/lcb-work"

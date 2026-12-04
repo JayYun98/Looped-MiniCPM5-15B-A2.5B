@@ -1,7 +1,7 @@
 # Reproduce the R1 reasoning pilot
 
-Use the pinned [MLX environment](requirements.txt), MiniCPM base and v0.2 loop
-from [the main experiment](README.md). From this experiment directory, set
+Use the pinned [MLX environment](../requirements.txt), MiniCPM base and v0.2 loop
+from [the main experiment](../README.md). From the repository root, set
 `WORK`, `BASE`, and `LOOP` to absolute paths. Keep `WORK` outside release
 files. For LiveCodeBench, use the [pinned data, tester, and offline image
 setup](LOOPCD_RESULTS.md#reproduce). Set `LCB` to its work directory; it needs

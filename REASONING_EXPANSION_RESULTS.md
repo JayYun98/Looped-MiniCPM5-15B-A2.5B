@@ -1,7 +1,7 @@
 # R6 expanded verified supervision
 
 2026-12-04 · Apple M5 Pro, 64 GiB · MLX 0.32.5. See the
-[training and evaluation recipe](REASONING_SCALE_PLAN.md#r6-local-comparison-if-r5-does-not-advance).
+[training and evaluation recipe](research/REASONING_SCALE_PLAN.md#r6-local-comparison-if-r5-does-not-advance).
 
 ## Training
 
@@ -50,7 +50,7 @@ descriptive and do not establish isolated serving throughput.
 Keep R4 as the research checkpoint and preserve both R6 weights locally.
 No new confirmation cohort, Vast rental, or DSpark continuation was
 triggered. A no-training follow-up tests a different inference mechanism:
-[hidden guidance before the suffix](REASONING_HIDDEN_PLAN.md).
+[hidden guidance before the suffix](research/REASONING_HIDDEN_PLAN.md).
 
 ## Identities
 

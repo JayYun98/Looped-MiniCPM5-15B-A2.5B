@@ -1,7 +1,7 @@
 # R7 hidden guidance on MiniCPM5
 
 2026-12-04 · Apple M5 Pro, 64 GiB · MLX 0.32.5.
-[Fixed settings and reproduction](REASONING_HIDDEN_PLAN.md).
+[Fixed settings and reproduction](research/REASONING_HIDDEN_PLAN.md).
 
 R4 stays frozen in all four arms. The hidden variant contrasts the first
 execution's exit with the final mixed state, then runs one suffix using

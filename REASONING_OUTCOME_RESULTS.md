@@ -1,7 +1,7 @@
 # R4 code outcome continuation
 
 2026-12-04 · Apple M5 Pro 64 GiB · MLX 0.32.5. See the
-[plan](REASONING_OUTCOME_PLAN.md) and [reproduction steps](REASONING_OUTCOME_REPRO.md).
+[plan](research/REASONING_OUTCOME_PLAN.md) and [reproduction steps](research/REASONING_OUTCOME_REPRO.md).
 
 ## Data and fit
 

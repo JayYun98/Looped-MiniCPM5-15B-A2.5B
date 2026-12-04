@@ -1,10 +1,21 @@
 # Looped-MiniCPM5-15B-A2.5B
 
-[Model weights on Hugging Face](https://huggingface.co/jayyun98/Looped-MiniCPM5-15B-A2.5B)
+[Hugging Face weights and model card](https://huggingface.co/jayyun98/Looped-MiniCPM5-15B-A2.5B)
 
-A recurrent-depth experiment for OpenBMB's **MiniCPM5-15B-A2.5B** on Apple Silicon. It reuses four middle blocks and ships a paired DSpark draft continued from OpenBMB's official checkpoint. The adapter is 133,120 parameters; it uses the official 4-bit MLX base and needs a separate KV cache for each execution of a shared block.
+This project reuses four middle blocks of OpenBMB's MiniCPM5-15B-A2.5B on
+Apple Silicon. The official 4-bit MLX base stays frozen. At T=2, blocks
+10–13 run twice with separate KV cache slots and a 133,120-parameter mixer
+combines their outputs. At T=1, the runtime uses the original forward path.
 
-On a Mac with M5 Pro and 64 GiB, the final loop matched the stock model on 5/8 held-out GSM8K prompts and reduced assistant token NLL from 1.453 to 1.158 on a 12-example teacher-forced test. The default DSpark path returned the same greedy token IDs as the loop alone on 8/8 requests, but was slower. The continuation did not improve aggregate proposal acceptance in this pilot. See [the experiment report](RESULTS.md) for the initial failure and the experimental batched setting.
+## Training code
+
+| Stage | Source | What it does |
+| --- | --- | --- |
+| Prepare public inputs | [fetch.py](loopedminicpm/fetch.py), [data.py](loopedminicpm/data.py) | Fetch the pinned base, official draft, GSM8K and sanitized MBPP. Separate target training, draft calibration, and test examples. |
+| Train the base loop | [experiment.py](loopedminicpm/experiment.py), [model.py](loopedminicpm/model.py) | 40 updates to the loop mixer. The loss combines answer cross entropy and KL against the stock model. |
+| Continue the official DSpark | [draft.py](loopedminicpm/draft.py), [decode.py](loopedminicpm/decode.py) | 48 updates to the feature projector using greedy targets from the frozen loop. The other 61 draft tensors were unchanged. |
+| Train the R4 reasoning overlay | [reasoning.py](loopedminicpm/reasoning.py), [reasoning_outcome_data.py](loopedminicpm/reasoning_outcome_data.py), [reasoning_outcome.py](loopedminicpm/reasoning_outcome.py) | Continue from R3 with code that passed execution tests. Compare SFT with a preference loss on incorrect code. |
+| Continue R6 and test R7 | [reasoning_expand.py](loopedminicpm/reasoning_expand.py), [loopcd.py](loopedminicpm/loopcd.py), [reasoning_hidden.py](loopedminicpm/reasoning_hidden.py) | R6 adds 304 SFT updates at each depth. R7 tests hidden guidance on frozen R4 weights. |
 
 ## LiveCodeBench results
 
@@ -18,77 +29,108 @@ prefill. All runs capped generation at 768 tokens.
 | [R6](REASONING_EXPANSION_RESULTS.md#fresh-livecodebench-v5-screen) · 12 new v5 problems: T=1 → T=2, each after 304 additional SFT updates | 3/12 → 5/12 | 3/12 → 3/12 |
 | [R7](REASONING_HIDDEN_RESULTS.md#fresh-livecodebench-v5-screen) · 12 new v5 problems: plain T=2 → [LoopCD-Hidden](https://arxiv.org/abs/2610.02185) at T=2 on the same R4 weights | 2/12 → 2/12 | 2/12 → 2/12 |
 
+The R4 arms used the same data, adapter size, and number of updates, with
+adapters attached at different locations. See the
+[per-problem confirmation scores](research/evidence/r4/confirmation-scores.json).
+
 On the R6 screen, the earlier R4 T=2 solved 4/12, all within six seconds.
 The expanded T=2 added one solve but completed one fewer by the deadline.
 In R7, Hidden solved the same two problems as plain T=2 while total
 generation time rose from 60.83 to 68.00 seconds.
 
+In the [base loop and draft pilot](research/RESULTS.md), the loop matched the
+stock model on 5/8 GSM8K prompts. Sequential DSpark preserved greedy outputs
+on 8/8 requests and took 5.63 seconds in total versus 4.64 seconds for the
+loop alone. The batched verifier differed on one of eight requests.
+
 ## Run on Apple Silicon
 
-Use Python 3.12 and install from this directory. The pinned [MLX LM PR](https://github.com/ml-explore/mlx-lm/pull/2124) supplies MiniCPM5 and DSpark support. It is an upstream pull request commit; the stock MLX LM CLI and Transformers do not load this loop overlay. The upstream target download is 9.2 GB, plus 0.86 GB for the optional paired draft.
+From the repository root, use Python 3.12 and the pinned requirements. The
+[MLX LM revision](https://github.com/ml-explore/mlx-lm/pull/2124) provides the
+MiniCPM5 and DSpark implementations used here. The base download is 9.2 GB;
+the paired draft is about 857 MB.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m loopedminicpm.fetch --only target --out upstream
-```
 
-Point `MODEL_DIR` at the Hugging Face checkout for `Looped-MiniCPM5-15B-A2.5B` (or at the prepared local upload folder). It must contain `adapter.safetensors`, `loop_config.json` and, for DSpark, `draft/`.
-
-```sh
-MODEL_DIR=artifacts/Looped-MiniCPM5-15B-A2.5B
+REPO=jayyun98/Looped-MiniCPM5-15B-A2.5B
+MODEL_DIR="$PWD/artifacts/Looped-MiniCPM5-15B-A2.5B"
+hf download "$REPO" adapter.safetensors loop_config.json --local-dir "$MODEL_DIR"
 python -m loopedminicpm.generate --target upstream/teacher --adapter "$MODEL_DIR" \
   'Explain why 7 × 8 is 56 in one sentence.'
-python -m loopedminicpm.generate --target upstream/teacher --adapter "$MODEL_DIR" \
-  --draft "$MODEL_DIR/draft" --json 'Explain why 7 × 8 is 56 in one sentence.'
 ```
 
-`--passes 1` runs the stock target. With `--draft`, the default verifies proposals using the target's single-token decode shape. `--verifier batched` opts into the upstream batched verifier; it changed greedy output on one of the eight measured requests. The CLI uses greedy generation, an empty reasoning turn, and a fixed proposal count (default 3, max 7).
+Use `--passes 1` for the stock target. To use the paired draft, first run
+`hf download "$REPO" --include 'draft/*' --local-dir "$MODEL_DIR"`, then add
+`--draft "$MODEL_DIR/draft"` to the generation command. The default verifier
+uses single-token target execution.
 
-### Experimental LoopCD
+The optional R4 checkpoint uses the native thinking template and changes
+the target that the bundled DSpark is bound to. Run R4 without `--draft`:
 
-`--loopcd 0.3` uses a one-pass prediction to guide the existing two-pass target. It uses the same adapter and accepts no draft. In the [LiveCodeBench pilot](LOOPCD_RESULTS.md), it took longer to solve the same set of problems as the two-pass target alone.
+```sh
+hf download "$REPO" --include 'experiments/r4-sft-t2/*' --local-dir "$MODEL_DIR"
+python -m loopedminicpm.generate --target upstream/teacher --adapter "$MODEL_DIR" \
+  --reasoning "$MODEL_DIR/experiments/r4-sft-t2" --max-new 768 \
+  'Write a Python function that counts occurrences in a list.'
+```
 
-`--loopcd-hidden 0.3` combines the two exit states before the suffix, as
-in [Liu et al.'s hidden guidance rule](https://arxiv.org/abs/2610.02185).
-It uses the ordinary two-pass cache and one suffix pass. It is an opt-in
-mode, including with `--reasoning`, and cannot use the paired draft. See the
-[held-out comparison](REASONING_HIDDEN_RESULTS.md) for measured results.
+For a target-only comparison, `--loopcd-hidden 0.3` enables the R7 method.
+The earlier `--loopcd 0.3` flag uses logit guidance with a second suffix pass.
+Both options require T=2 and run without a draft.
 
-See [the Direct continuation experiment](DIRECT_RESULTS.md) for the supervised coding overlay and the cached DSpark recipe. These are experimental routes with separate checkpoints and evaluation results.
+## Reproduce training
 
-The [reasoning supervision pilot](REASONING_PLAN.md) compares adapters with the
-same parameter count on one and two passes. Its training and evaluation commands
-are in [the R1 reproduction guide](REASONING_REPRO.md); see the
-[local results](REASONING_RESULTS.md) for the accuracy and latency measurements.
-The [R3 follow-up](REASONING_MIX_RESULTS.md) compares the same two-pass exit
-adapter trained with and without verified function-signature tasks.
-The [R4 experiment](REASONING_OUTCOME_RESULTS.md) compares positive-only
-SFT and code outcome preference updates initialized from the same R3 model.
-The optional `experiments/r4-sft-t2` checkpoint runs with `--reasoning`
-and uses the native thinking template. The root draft is bound to the
-original target and cannot be used with it.
-The [R5 study](REASONING_ROUTE_RESULTS.md) tests whether picking one of
-those adapters by code interface helps on a new cohort. The [R6 continuation](REASONING_EXPANSION_RESULTS.md)
-tests two further epochs with more verified reference programs.
+### Base loop and paired DSpark
 
-## Reproduce
-
-The data banks come from the pinned public GSM8K and sanitized MBPP splits. The bank builder selects distinct rows for target SFT, draft continuation and test; see the published metrics for IDs and seed. This recipe does not execute model-generated code.
+These are the release settings. Use a clean `run/` directory. The data
+builder selects disjoint rows for the two training stages and pilot test.
 
 ```sh
 python -m loopedminicpm.fetch --out upstream
 python -m loopedminicpm.data --source upstream/data --out banks.json
+
 python -m loopedminicpm.experiment --target upstream/teacher --data banks.json --out run \
   --steps 40 --lr 0.0002 --blend 0.05 --rms-limit 0.05 --kl full --kl-weight 4 \
   --nll-offset 6 --math-offset 8 --math-cases 8 --max-new 224
+
 python -m loopedminicpm.draft --target upstream/teacher --adapter run \
   --official-draft upstream/draft --data banks.json --out run \
   --steps 48 --width 7 --eval-per-dataset 4 --max-new 48 --proposals 3 --verifier batched
+
 python -m loopedminicpm.draft --target upstream/teacher --adapter run \
   --official-draft upstream/draft --data banks.json --out run \
   --eval-only --eval-per-dataset 4 --max-new 48 --proposals 3 --verifier sequential
 ```
 
-The artifact contract binds the draft weights and config to this exact loop adapter. The code is Apache 2.0; see [NOTICE](NOTICE) for upstream model and dataset attribution.
+The first draft command fits and exports the projector and records the
+batched comparison. The second records the sequential verifier used by
+default. The draft's manifest binds it to the exact target adapter.
+
+### R4 code supervision and R6 continuation
+
+Build the parent using the [R1 dataset preparation](research/REASONING_REPRO.md)
+and the [R3 mixed coding recipe](research/REASONING_MIX_REPRO.md). The
+[R4 reproduction guide](research/REASONING_OUTCOME_REPRO.md) shows how to
+collect continuations from the same reference plan and grade them in an
+offline container. Both R4 training arms used 16 verified positives plus
+eight replay problems for two epochs. The command below reproduces the
+48-update SFT arm after preparing `pairs.json` in `$R4`:
+
+```sh
+BASE="$PWD/upstream/teacher"
+LOOP="$PWD/run"
+python -m loopedminicpm.reasoning_outcome --target "$BASE" --adapter "$LOOP" \
+  --parent "$R3/mixed-t2/step-80" --data "$R4/pairs.json" \
+  --arm sft --passes 2 --out "$R4/sft"
+```
+
+`$R3` and `$R4` are the work directories from the linked recipes. R6 uses
+136 new verified problems and 16 replay problems for two epochs in the
+same order at both depths. See the [R6 training commands](research/REASONING_SCALE_PLAN.md#r6-local-comparison-if-r5-does-not-advance)
+and the [R7 decoding recipe](research/REASONING_HIDDEN_PLAN.md). The source
+code, pinned inputs, and per-problem evaluation receipts are linked from the
+[research records](research/). See [NOTICE](NOTICE) for code and data attribution.
