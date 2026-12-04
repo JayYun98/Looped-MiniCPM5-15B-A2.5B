@@ -1,0 +1,7 @@
+/.venv/
+/upstream/
+/artifacts/
+/run/
+/lcb-work/
+/banks.json
+__pycache__/

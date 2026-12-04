@@ -1,0 +1,36 @@
+loopedminicpm
+
+This work loads the MiniCPM5-15B-A2.5B-MLX base developed by OpenBMB and
+ModelBest. The base weights are not redistributed here.
+https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX
+
+The paired draft is a modified version of OpenBMB's Apache-2.0 licensed
+MiniCPM5-15B-A2.5B-DSpark checkpoint. We updated its fc.weight tensor for the
+looped target. The evaluation notes describe any packaging metadata changes.
+https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark
+
+Runtime dependency: MLX LM, Copyright (c) 2026 MLX Contributors (MIT),
+using the pinned MiniCPM5 and DSpark work in ml-explore/mlx-lm#2124.
+
+Training sources: GSM8K by OpenAI (MIT); sanitized MBPP by Google Research
+(CC BY 4.0), as published on Hugging Face. The experiment selects and formats
+records from these sources. No source records are redistributed here.
+
+The Direct coding experiment also uses APPS training references from the
+public codeparrot/apps dataset. See the experiment report for the source
+revision and screening procedure. APPS source records are not redistributed.
+https://huggingface.co/datasets/codeparrot/apps
+https://huggingface.co/datasets/openai/gsm8k
+https://huggingface.co/datasets/google-research-datasets/mbpp
+
+The reasoning supervision pilot selects and shortens solution traces from
+Open R1's CodeForces-CoTs (CC BY 4.0, solutions_py_decontaminated), and checks
+the selected code on sampled contest inputs. The source data and derived
+training examples remain outside the release.
+https://huggingface.co/datasets/open-r1/codeforces-cots/tree/39ac85c150806230473c70ad72c31f6232fe3f41
+
+The R3 and R4 studies use the newfacade LeetCodeDataset training split
+(Hugging Face dataset card: Apache 2.0) for function-signature tasks. They
+select code and explanation excerpts and rerun sampled expected results.
+No dataset records or derived examples are included in the release.
+https://huggingface.co/datasets/newfacade/LeetCodeDataset/tree/215604aeed660029df7de2fea5a4d7b6ed476a08

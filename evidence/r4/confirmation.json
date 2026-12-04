@@ -1,0 +1,397 @@
+{
+  "cohort": "462ac4b81cd63b99efc20cb06ad2aec763b7f10cc5f652b1c3079957309f5ce6",
+  "by_arm": {
+    "sft": {
+      "all": {
+        "n": 24,
+        "solved": 15,
+        "medium": 5,
+        "within_6s": 14,
+        "closed": 22,
+        "median_tokens": 253.0,
+        "median_seconds": 4.853344562463462,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc388_c",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc390_c",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c",
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc388_c",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c",
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ]
+      },
+      "function": {
+        "n": 9,
+        "solved": 4,
+        "medium": 1,
+        "within_6s": 4,
+        "closed": 9,
+        "median_tokens": 302,
+        "median_seconds": 4.6735679999692366,
+        "solved_ids": [
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ]
+      },
+      "stdio": {
+        "n": 15,
+        "solved": 11,
+        "medium": 4,
+        "within_6s": 10,
+        "closed": 13,
+        "median_tokens": 247,
+        "median_seconds": 5.033121124957688,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc388_c",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc390_c",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc388_c",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c"
+        ]
+      }
+    },
+    "sft_t1": {
+      "all": {
+        "n": 24,
+        "solved": 14,
+        "medium": 4,
+        "within_6s": 12,
+        "closed": 24,
+        "median_tokens": 223.0,
+        "median_seconds": 3.8687789590330794,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc390_c",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c",
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c",
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ]
+      },
+      "function": {
+        "n": 9,
+        "solved": 4,
+        "medium": 1,
+        "within_6s": 4,
+        "closed": 9,
+        "median_tokens": 289,
+        "median_seconds": 4.890401832992211,
+        "solved_ids": [
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ]
+      },
+      "stdio": {
+        "n": 15,
+        "solved": 10,
+        "medium": 3,
+        "within_6s": 8,
+        "closed": 15,
+        "median_tokens": 183,
+        "median_seconds": 3.7194079590262845,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc390_c",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc394_d",
+          "atcoder:abc395_a",
+          "atcoder:abc398_c"
+        ]
+      }
+    },
+    "stock_t1": {
+      "all": {
+        "n": 24,
+        "solved": 11,
+        "medium": 1,
+        "within_6s": 7,
+        "closed": 11,
+        "median_tokens": 768.0,
+        "median_seconds": 9.115907645958941,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a",
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a",
+          "leetcode:3704",
+          "leetcode:3811"
+        ]
+      },
+      "function": {
+        "n": 9,
+        "solved": 4,
+        "medium": 1,
+        "within_6s": 2,
+        "closed": 4,
+        "median_tokens": 768,
+        "median_seconds": 9.176736499997787,
+        "solved_ids": [
+          "leetcode:3704",
+          "leetcode:3736",
+          "leetcode:3809",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "leetcode:3704",
+          "leetcode:3811"
+        ]
+      },
+      "stdio": {
+        "n": 15,
+        "solved": 7,
+        "medium": 0,
+        "within_6s": 5,
+        "closed": 7,
+        "median_tokens": 768,
+        "median_seconds": 9.090140291955322,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc390_b",
+          "atcoder:abc391_b",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc392_b",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a"
+        ]
+      }
+    },
+    "stock_t2": {
+      "all": {
+        "n": 24,
+        "solved": 6,
+        "medium": 0,
+        "within_6s": 5,
+        "closed": 8,
+        "median_tokens": 768.0,
+        "median_seconds": 10.61346725054318,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a",
+          "leetcode:3704",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a",
+          "leetcode:3811"
+        ]
+      },
+      "function": {
+        "n": 9,
+        "solved": 2,
+        "medium": 0,
+        "within_6s": 1,
+        "closed": 3,
+        "median_tokens": 768,
+        "median_seconds": 10.41698154201731,
+        "solved_ids": [
+          "leetcode:3704",
+          "leetcode:3811"
+        ],
+        "timed_solved_ids": [
+          "leetcode:3811"
+        ]
+      },
+      "stdio": {
+        "n": 15,
+        "solved": 4,
+        "medium": 0,
+        "within_6s": 4,
+        "closed": 5,
+        "median_tokens": 768,
+        "median_seconds": 10.922590333968401,
+        "solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a"
+        ],
+        "timed_solved_ids": [
+          "atcoder:abc388_a",
+          "atcoder:abc389_a",
+          "atcoder:abc394_b",
+          "atcoder:abc395_a"
+        ]
+      }
+    }
+  },
+  "depth_gate": false,
+  "gain_over_tuned_one_pass": 1,
+  "paired_wins": [
+    "atcoder:abc388_c"
+  ],
+  "paired_losses": [],
+  "checkpoint_settings": {
+    "sft": {
+      "schema": 1,
+      "base_revision": "cbc210b38e5af5c0992ac159dd4814ddc68c9239",
+      "base_sha256": "ca6168b04de886fe174293a7d00181f6931d54683daace054a024837663943d1",
+      "loop_sha256": {
+        "loop_config.json": "38fa18286f8d56d15e3b25839fc66abbd8d511cd82e4ebb5410824c3e3faff35",
+        "adapter.safetensors": "38de5113b58c3500907a0672c4554ef5bd54ed66270d73ac245d889c99e55b82"
+      },
+      "passes": 2,
+      "layers": [
+        13
+      ],
+      "rank": 96,
+      "site": "exit",
+      "recipe": "loopedminicpm-outcome-r4",
+      "parent_sha256": "fc78568d9c887ed12e51c61ccc10835ebdc623bbf6c5d09c5067a94286a38d34",
+      "data_sha256": "e27c95b6a26e5e9cf835f3f263f0d8ad026a310f65e353a31102c8787f6f37d3",
+      "lr": 0.0001,
+      "seed": 4403,
+      "objective": "sft",
+      "preference_weight": 0.0,
+      "step": 48,
+      "epoch": 2,
+      "weights_sha256": "b928d5d098f611794ac3e48fc6a3137ea8f6054db237d7f149a1272158411368"
+    },
+    "sft_t1": {
+      "schema": 1,
+      "base_revision": "cbc210b38e5af5c0992ac159dd4814ddc68c9239",
+      "base_sha256": "ca6168b04de886fe174293a7d00181f6931d54683daace054a024837663943d1",
+      "loop_sha256": {
+        "loop_config.json": "38fa18286f8d56d15e3b25839fc66abbd8d511cd82e4ebb5410824c3e3faff35",
+        "adapter.safetensors": "38de5113b58c3500907a0672c4554ef5bd54ed66270d73ac245d889c99e55b82"
+      },
+      "passes": 1,
+      "layers": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "rank": 16,
+      "recipe": "loopedminicpm-outcome-r4",
+      "parent_sha256": "9a4d8fa928a3f130aaaed99e3b43305e230784b5245a5d8ae54674af1042be8f",
+      "data_sha256": "e27c95b6a26e5e9cf835f3f263f0d8ad026a310f65e353a31102c8787f6f37d3",
+      "lr": 0.0001,
+      "seed": 4403,
+      "objective": "sft",
+      "preference_weight": 0.0,
+      "step": 48,
+      "epoch": 2,
+      "weights_sha256": "2d465e100a4b138eac6c6f9baced051e31e4442d1dbdcf3dbd30a57f99ddf6ac"
+    }
+  }
+}
